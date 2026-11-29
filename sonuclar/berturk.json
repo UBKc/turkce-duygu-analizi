@@ -1,0 +1,17 @@
+{
+  "dogruluk": 0.9566,
+  "makro_f1": 0.9235,
+  "dogrulama_f1": 0.9223,
+  "egitim_dk": 20.9,
+  "ornek_basina_ms": 2.103,
+  "adim": 7500,
+  "planlanan_adim": 7500,
+  "gorulen_ornek": 120000,
+  "batch": 16,
+  "uzunluk": 128,
+  "lr": 2e-05,
+  "epoch": 1,
+  "egitim": 120000,
+  "test": 31603,
+  "cihaz": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}

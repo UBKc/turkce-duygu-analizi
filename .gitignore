@@ -1,0 +1,7 @@
+data/
+model/
+sonuclar/tahmin_*.csv
+sonuclar/kayip.npy
+__pycache__/
+*.pyc
+sonuclar/ayrisan_ornekler.txt

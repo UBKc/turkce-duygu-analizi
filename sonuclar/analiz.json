@@ -1,0 +1,50 @@
+{
+  "tumu": {
+    "adet": 31603,
+    "olumsuz_orani": 0.177,
+    "tfidf_f1": 0.9011,
+    "berturk_f1": 0.9235
+  },
+  "kaynak_HUMIR": {
+    "adet": 6328,
+    "olumsuz_orani": 0.506,
+    "tfidf_f1": 0.9205,
+    "berturk_f1": 0.932
+  },
+  "kaynak_magaza_yorumlari": {
+    "adet": 846,
+    "olumsuz_orani": 0.502,
+    "tfidf_f1": 0.8292,
+    "berturk_f1": 0.8857
+  },
+  "kaynak_tweet-pn": {
+    "adet": 1093,
+    "olumsuz_orani": 0.468,
+    "tfidf_f1": 0.8629,
+    "berturk_f1": 0.8909
+  },
+  "kaynak_urun_yorumlari": {
+    "adet": 23336,
+    "olumsuz_orani": 0.063,
+    "tfidf_f1": 0.7988,
+    "berturk_f1": 0.8557
+  },
+  "olumsuzluk_eki_var": {
+    "adet": 9713,
+    "olumsuz_orani": 0.309,
+    "tfidf_f1": 0.9053,
+    "berturk_f1": 0.9321
+  },
+  "ama_fakat_var": {
+    "adet": 6891,
+    "olumsuz_orani": 0.283,
+    "tfidf_f1": 0.8853,
+    "berturk_f1": 0.9128
+  },
+  "kisa_5_kelime_alti": {
+    "adet": 1626,
+    "olumsuz_orani": 0.177,
+    "tfidf_f1": 0.8741,
+    "berturk_f1": 0.8896
+  }
+}

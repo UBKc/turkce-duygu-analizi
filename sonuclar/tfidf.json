@@ -1,0 +1,10 @@
+{
+  "C": 4,
+  "dogruluk": 0.9448,
+  "makro_f1": 0.9011,
+  "ornek_basina_ms": 0.322,
+  "egitim": 271368,
+  "dogrulama": 14282,
+  "test": 31603,
+  "testten_atilan_ortak": 245
+}
