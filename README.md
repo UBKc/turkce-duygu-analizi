@@ -1,6 +1,6 @@
 # Türkçe Duygu Analizi: TF-IDF ve BERTurk
 
-*Turkish sentiment classification (positive / negative) on 300k+ product, movie, store and tweet texts. A TF-IDF + logistic regression baseline versus BERTurk fine-tuned on my RTX 3050 Ti. With the same 120k training examples, BERTurk improves macro F1 from 0.895 to 0.924. The largest gain is on imbalanced product reviews; part of the remaining errors are label noise.*
+*Turkish sentiment classification (positive / negative) on 300k+ product, movie, store and tweet texts. A TF-IDF + logistic regression baseline versus BERTurk fine-tuned on my RTX 3050 Ti. With the same 120k training examples, BERTurk improves macro F1 from 0.895 to 0.924. The largest gains are on store reviews and imbalanced product reviews; part of the remaining errors are label noise.*
 
 Profilimdeki projelerin hepsi görüntü üzerineydi. Bu projede metne, hem de Türkçe metne geçtim. Sorum basitti: **büyük bir dil modeli, iyi kurulmuş klasik bir yöntemden gerçekten ne kadar iyi, ve nerede iyi?**
 
@@ -60,10 +60,10 @@ Alt gruplara göre makro F1 (BERTurk 120 bin, TF-IDF bütün veriyle):
 
 ## Çıkardığım sonuçlar
 
-- **En büyük kazanç ürün yorumlarında.** Burada olumsuz yorum çok az (%6). Klasik yöntem az sayıdaki olumsuz örnekten genelleme yapmakta zorlanıyor. BERTurk ise önceden öğrendiği dil bilgisiyle bunları daha iyi tanıyor.
+- **En büyük kazanç ürün ve mağaza yorumlarında** (ikisinde de +0,057). Ürün yorumlarında olumsuz yorum çok az (%6). Klasik yöntem az sayıdaki olumsuz örnekten genelleme yapmakta zorlanıyor. BERTurk ise önceden öğrendiği dil bilgisiyle bunları daha iyi tanıyor.
 - **Olumsuzluk ve "ama"lı cümlelerde fark beklediğimden küçük** (+0,03). Harf n-gramları Türkçe'deki olumsuzluk eklerini zaten iyi yakalıyor. Olumsuzluk grubunu "değil" ve "-mıyor, -madı, -maz" gibi eklerle kaba bir kuralla seçtim; bu yüzden bu satır yaklaşık bir sonuç.
-- **BERTurk'ün kazandığı yorumların çoğunda açık bir olumsuz kelime yok.** Örneğin "Ocak ambalajın içinde ezilmiş olarak geldi" ya da "kalite fiyat performansı hiç başarı değil". Klasik yöntem ikisini de olumlu sanıyor.
-- **İki modelin de yanıldığı 847 yorumun bir kısmında etiket bence yanlış.** Örneğin "ürün elime ulaştı gerçekten çok güzel tavsiye etmem" olumlu, "süper hızlı gönderim denilen ürün 5 günde elime ulaştı teşekkürler" ise olumsuz etiketlenmiş. İkincisi büyük ihtimalle ironi. Bu yüzden bu veri setinde %100'e yaklaşmak mümkün değil.
+- **BERTurk'ün kazandığı olumsuz yorumların yaklaşık yarısında açık bir olumsuzluk eki ya da "değil" yok.** Sadece BERTurk'ün doğru bildiği 530 olumsuz yorumun 273'ü yukarıdaki kaba kurala takılmıyor. Örneğin "Ocak ambalajın içinde ezilmiş olarak geldi"; klasik yöntem bunu olumlu sanıyor.
+- **Etiketlerin bir kısmı bence yanlış ya da tartışmalı.** İki modelin de yanıldığı 847 yorumdan biri "süper hızlı gönderim denilen ürün 5 günde elime ulaştı teşekkürler". Olumsuz etiketlenmiş, büyük ihtimalle ironi. "ürün elime ulaştı gerçekten çok güzel tavsiye etmem" ise olumlu etiketlenmiş; BERTurk buna olumsuz dediği için yanılmış sayılıyor. Bu yüzden bu veri setinde %100'e yaklaşmak mümkün değil.
 - **Hız farkı büyük.** TF-IDF işlemcide yorum başına yaklaşık 0,3-0,5 ms, BERTurk ekran kartında 64'lük gruplarla yorum başına yaklaşık 2,1 ms (farklı donanımlar, birebir karşılaştırma değil). Çok yüksek hacimde ve hızın önemli olduğu bir yerde klasik yöntem hâlâ mantıklı bir seçim.
 
 ## Yaptığım hata
@@ -84,6 +84,7 @@ BERTurk'ü ilk denemede batch 32 ve verinin tamamıyla (2 epoch) başlattım. E�
 ## Çalıştırma
 
 ```
+pip install torch --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 python veri_indir.py
 python tfidf.py
@@ -91,6 +92,8 @@ python tfidf.py --en_fazla 120000 --ek _120k
 python berturk.py --batch 16 --epoch 1 --en_fazla 120000
 python analiz.py
 ```
+
+İlk satır PyTorch'un ekran kartı (CUDA) sürümünü kuruyor; Windows'ta sadece `requirements.txt` ile kurulunca işlemci sürümü geliyor. `berturk.py` ekran kartı bulamazsa işlemciye geçiyor ama eğitim çok yavaş olur.
 
 `berturk.py` eğitilmiş modeli `model/` klasörüne kaydediyor (yaklaşık 440 MB, GitHub'a koymadım).
 

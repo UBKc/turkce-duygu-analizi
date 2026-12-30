@@ -32,7 +32,6 @@ if __name__ == "__main__":
     for ad, g in gruplar.items():
         sonuc[ad] = {"adet": len(g), "olumsuz_orani": round(1 - g["y"].mean(), 3),
                      "tfidf_f1": f1(g, "tfidf"), "berturk_f1": f1(g, "berturk")}
-    Path("sonuclar/analiz.json").write_text(json.dumps(sonuc, indent=2, ensure_ascii=False), encoding="utf-8")
     for ad, s in sonuc.items():
         print(ad, s)
 
@@ -41,6 +40,11 @@ if __name__ == "__main__":
     sadece_tfidf = df[(df["tfidf"] == df["y"]) & (df["berturk"] != df["y"])]
     ikisi_yanlis = df[(df["tfidf"] != df["y"]) & (df["berturk"] != df["y"])]
     print("sadece berturk dogru", len(sadece_bert), "sadece tfidf dogru", len(sadece_tfidf), "ikisi de yanlis", len(ikisi_yanlis))
+    # berturk'un kazandigi olumsuz yorumlarin kacinda acik bir olumsuzluk eki yok
+    olumsuz = sadece_bert[sadece_bert["y"] == 0]
+    sonuc["ayrisma"] = {"sadece_berturk_dogru": len(sadece_bert), "sadece_tfidf_dogru": len(sadece_tfidf), "ikisi_de_yanlis": len(ikisi_yanlis),
+                        "sadece_berturk_olumsuz": len(olumsuz), "olumsuzluk_eki_yok": int((~olumsuz["text"].map(kucult).str.contains(OLUMSUZ)).sum())}
+    Path("sonuclar/analiz.json").write_text(json.dumps(sonuc, indent=2, ensure_ascii=False), encoding="utf-8")
     with open("sonuclar/ayrisan_ornekler.txt", "w", encoding="utf-8") as f:
         for ad, g in [("sadece berturk dogru", sadece_bert), ("sadece tfidf dogru", sadece_tfidf), ("ikisi de yanlis", ikisi_yanlis)]:
             f.write("## %s (%d)\n" % (ad, len(g)))

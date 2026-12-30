@@ -46,5 +46,12 @@
     "olumsuz_orani": 0.177,
     "tfidf_f1": 0.8741,
     "berturk_f1": 0.8896
+  },
+  "ayrisma": {
+    "sadece_berturk_dogru": 899,
+    "sadece_tfidf_dogru": 523,
+    "ikisi_de_yanlis": 847,
+    "sadece_berturk_olumsuz": 530,
+    "olumsuzluk_eki_yok": 273
   }
 }
